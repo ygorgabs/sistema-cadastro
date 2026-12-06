@@ -12,13 +12,15 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class PersonForm {
+    private static final Scanner scanner = new Scanner(System.in);
+
     private static ArrayList<String> getQuestions() {
         ArrayList<String> questions = new ArrayList<>();
         File form = new File("forms/form.txt");
-        try(FileReader fr = new FileReader(form)){
+        try (FileReader fr = new FileReader(form)) {
             String line;
             BufferedReader br = new BufferedReader(fr);
-            while ((line = br.readLine()) != null){
+            while ((line = br.readLine()) != null) {
                 questions.add(line);
             }
         } catch (IOException e) {
@@ -27,31 +29,18 @@ public class PersonForm {
         return questions;
     }
 
-    public static Person registerPerson(){
-        double height = 0;
-        String name = "", email = "";
-        LocalDate birthDate = LocalDate.now();
+    public static Person createPerson() {
         ArrayList<String> questions = getQuestions();
-        Scanner scanner = new Scanner(System.in);
-
-        for (int i = 0; i < questions.size(); i++) {
-            System.out.println(questions.get(i));
-            switch (i){
-                case 0:
-                    name = scanner.nextLine(); break;
-                case 1:
-                    email = scanner.nextLine(); break;
-                case 2:
-                    String birthDateString = scanner.nextLine();
-                    birthDate = LocalDate.parse(birthDateString,DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                    break;
-                case 3:
-                    height = scanner.nextDouble(); break;
-                default:
-                    System.out.println("Pergunta não mapeada");
-            }
-        }
-        scanner.close();
+        String name = readEntry(questions.get(0));
+        String email = readEntry(questions.get(1));
+        LocalDate birthDate = LocalDate.parse(readEntry(questions.get(2)), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        String heightStr = readEntry(questions.get(3)).replace(',', '.');
+        double height = Double.parseDouble(heightStr);
         return new Person(name, email, birthDate, height);
+    }
+
+    private static String readEntry(String question) {
+        System.out.println(question);
+        return scanner.nextLine();
     }
 }

@@ -5,7 +5,7 @@ import br.com.ygor.cadastro.view.PersonForm;
 
 public class Main {
     static void main(){
-        Person person = PersonForm.registerPerson();
+        Person person = PersonForm.createPerson();
         System.out.println(person);
     }
 }

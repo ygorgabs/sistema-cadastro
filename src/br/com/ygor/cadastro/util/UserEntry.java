@@ -1,5 +1,6 @@
 package br.com.ygor.cadastro.util;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class UserEntry {

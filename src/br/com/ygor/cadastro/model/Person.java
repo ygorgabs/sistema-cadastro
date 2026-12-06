@@ -1,27 +1,25 @@
 package br.com.ygor.cadastro.model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Person {
+public class Person implements Serializable {
     private int id;
     private String name;
     private String email;
     private LocalDate birthDate;
     private double height;
 
-    public Person(int id, String name, String email, LocalDate birthDate, double height) {
-        this.id = id;
+    public Person(String name, String email, LocalDate birthDate, double height) {
         this.name = name;
         this.email = email;
         this.birthDate = birthDate;
         this.height = height;
     }
 
-    public Person(String name, String email, LocalDate birthDate, double height) {
-        this.name = name;
-        this.email = email;
-        this.birthDate = birthDate;
-        this.height = height;
+    public Person(int id, String name, String email, LocalDate birthDate, double height) {
+        this(name,email,birthDate,height);
+        this.id = id;
     }
 
     public int getId() {

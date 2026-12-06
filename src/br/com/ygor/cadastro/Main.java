@@ -1,7 +1,11 @@
 package br.com.ygor.cadastro;
 
-public class Main {
-    static void main() {
+import br.com.ygor.cadastro.model.Person;
+import br.com.ygor.cadastro.view.PersonForm;
 
+public class Main {
+    static void main(){
+        Person person = PersonForm.registerPerson();
+        System.out.println(person);
     }
 }

@@ -1,4 +1,4 @@
 1 - Qual seu nome completo?
 2 - Qual seu email completo?
-3 - Qual sua idade?
+3 - Qual sua data de nascimento (DD/MM/AAAA)?
 4 - Qual sua altura?
